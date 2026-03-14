@@ -1,0 +1,8 @@
+{
+  "id": "partner_profiles",
+  "title": "Partner Profiles",
+  "app_id": "logistics_delivery_networks",
+  "module_id": "warehouse_logistics",
+  "type": "submodule",
+  "status": "draft"
+}

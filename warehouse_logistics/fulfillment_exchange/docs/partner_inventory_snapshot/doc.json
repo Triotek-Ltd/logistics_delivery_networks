@@ -1,0 +1,27 @@
+{
+  "doc_key": "partner_inventory_snapshot",
+  "doc_title": "Partner Inventory Snapshot",
+  "doc_kind": "ledger",
+  "status": "draft",
+  "module_id": "warehouse_logistics",
+  "submodule_id": "fulfillment_exchange",
+  "app_id": "logistics_delivery_networks",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "ledger",
+  "classification": {
+    "archetype": "ledger",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "logistics_delivery_networks",
+    "module": "warehouse_logistics",
+    "submodule": "fulfillment_exchange",
+    "reference_doc_id": "partner_inventory_snapshot",
+    "evidence_gaps": [
+      "SKU-mapping model",
+      "discrepancy reconciliation rules"
+    ]
+  }
+}

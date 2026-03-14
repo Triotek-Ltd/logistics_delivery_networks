@@ -1,0 +1,8 @@
+{
+  "modules": [
+    "courier_integration",
+    "freight_systems",
+    "shipment_tracking",
+    "warehouse_logistics"
+  ]
+}

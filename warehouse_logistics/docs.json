@@ -1,0 +1,7 @@
+{
+  "docs": [
+    "external_fulfillment_order",
+    "partner_inventory_snapshot",
+    "warehouse_partner_profile"
+  ]
+}

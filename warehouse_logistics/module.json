@@ -1,0 +1,8 @@
+{
+  "id": "warehouse_logistics",
+  "title": "Warehouse Logistics",
+  "app_id": "logistics_delivery_networks",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}

@@ -1,0 +1,27 @@
+{
+  "doc_key": "courier_shipment_request",
+  "doc_title": "Courier Shipment Request",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "courier_integration",
+  "submodule_id": "courier_shipments",
+  "app_id": "logistics_delivery_networks",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "logistics_delivery_networks",
+    "module": "courier_integration",
+    "submodule": "courier_shipments",
+    "reference_doc_id": "courier_shipment_request",
+    "evidence_gaps": [
+      "package-line structure",
+      "label/airway-bill handling"
+    ]
+  }
+}

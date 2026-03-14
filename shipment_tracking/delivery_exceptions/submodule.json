@@ -1,0 +1,8 @@
+{
+  "id": "delivery_exceptions",
+  "title": "Delivery Exceptions",
+  "app_id": "logistics_delivery_networks",
+  "module_id": "shipment_tracking",
+  "type": "submodule",
+  "status": "draft"
+}

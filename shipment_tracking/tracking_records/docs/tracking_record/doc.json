@@ -1,0 +1,27 @@
+{
+  "doc_key": "tracking_record",
+  "doc_title": "Tracking Record",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "shipment_tracking",
+  "submodule_id": "tracking_records",
+  "app_id": "logistics_delivery_networks",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "logistics_delivery_networks",
+    "module": "shipment_tracking",
+    "submodule": "tracking_records",
+    "reference_doc_id": "tracking_record",
+    "evidence_gaps": [
+      "multi-provider tracking merge rules",
+      "ETA model"
+    ]
+  }
+}

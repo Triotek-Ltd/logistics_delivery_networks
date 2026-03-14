@@ -1,0 +1,27 @@
+{
+  "doc_key": "freight_leg_record",
+  "doc_title": "Freight Leg Record",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "freight_systems",
+  "submodule_id": "freight_bookings",
+  "app_id": "logistics_delivery_networks",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "logistics_delivery_networks",
+    "module": "freight_systems",
+    "submodule": "freight_bookings",
+    "reference_doc_id": "freight_leg_record",
+    "evidence_gaps": [
+      "multi-modal leg modeling",
+      "dependency rules"
+    ]
+  }
+}

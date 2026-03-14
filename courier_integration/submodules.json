@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "courier_accounts",
+    "courier_shipments"
+  ]
+}

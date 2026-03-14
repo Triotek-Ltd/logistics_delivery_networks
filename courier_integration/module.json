@@ -1,0 +1,8 @@
+{
+  "id": "courier_integration",
+  "title": "Courier Integration",
+  "app_id": "logistics_delivery_networks",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}

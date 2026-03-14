@@ -1,0 +1,27 @@
+{
+  "doc_key": "delivery_exception_case",
+  "doc_title": "Delivery Exception Case",
+  "doc_kind": "workflow_case",
+  "status": "draft",
+  "module_id": "shipment_tracking",
+  "submodule_id": "delivery_exceptions",
+  "app_id": "logistics_delivery_networks",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "workflow_case",
+  "classification": {
+    "archetype": "workflow_case",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "logistics_delivery_networks",
+    "module": "shipment_tracking",
+    "submodule": "delivery_exceptions",
+    "reference_doc_id": "delivery_exception_case",
+    "evidence_gaps": [
+      "compensation/claims handling",
+      "escalation routing"
+    ]
+  }
+}

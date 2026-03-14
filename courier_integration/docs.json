@@ -1,0 +1,7 @@
+{
+  "docs": [
+    "courier_account",
+    "courier_shipment_request",
+    "courier_tracking_event"
+  ]
+}

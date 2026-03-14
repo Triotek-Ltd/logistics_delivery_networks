@@ -1,0 +1,8 @@
+{
+  "id": "freight_bookings",
+  "title": "Freight Bookings",
+  "app_id": "logistics_delivery_networks",
+  "module_id": "freight_systems",
+  "type": "submodule",
+  "status": "draft"
+}

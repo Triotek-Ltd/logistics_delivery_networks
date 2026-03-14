@@ -1,0 +1,8 @@
+{
+  "id": "freight_status",
+  "title": "Freight Status",
+  "app_id": "logistics_delivery_networks",
+  "module_id": "freight_systems",
+  "type": "submodule",
+  "status": "draft"
+}

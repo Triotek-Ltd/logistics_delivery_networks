@@ -1,0 +1,27 @@
+{
+  "doc_key": "courier_account",
+  "doc_title": "Courier Account",
+  "doc_kind": "configuration",
+  "status": "draft",
+  "module_id": "courier_integration",
+  "submodule_id": "courier_accounts",
+  "app_id": "logistics_delivery_networks",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "configuration",
+  "classification": {
+    "archetype": "configuration",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "logistics_delivery_networks",
+    "module": "courier_integration",
+    "submodule": "courier_accounts",
+    "reference_doc_id": "courier_account",
+    "evidence_gaps": [
+      "service-region hierarchy",
+      "credential-rotation rules"
+    ]
+  }
+}

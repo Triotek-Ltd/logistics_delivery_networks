@@ -1,0 +1,8 @@
+{
+  "id": "freight_systems",
+  "title": "Freight Systems",
+  "app_id": "logistics_delivery_networks",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}

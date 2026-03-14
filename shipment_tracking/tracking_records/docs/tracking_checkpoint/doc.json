@@ -1,0 +1,27 @@
+{
+  "doc_key": "tracking_checkpoint",
+  "doc_title": "Tracking Checkpoint",
+  "doc_kind": "ledger",
+  "status": "draft",
+  "module_id": "shipment_tracking",
+  "submodule_id": "tracking_records",
+  "app_id": "logistics_delivery_networks",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "ledger",
+  "classification": {
+    "archetype": "ledger",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "logistics_delivery_networks",
+    "module": "shipment_tracking",
+    "submodule": "tracking_records",
+    "reference_doc_id": "tracking_checkpoint",
+    "evidence_gaps": [
+      "checkpoint taxonomy",
+      "checkpoint-granularity rules"
+    ]
+  }
+}

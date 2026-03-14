@@ -1,0 +1,8 @@
+{
+  "id": "tracking_records",
+  "title": "Tracking Records",
+  "app_id": "logistics_delivery_networks",
+  "module_id": "shipment_tracking",
+  "type": "submodule",
+  "status": "draft"
+}
