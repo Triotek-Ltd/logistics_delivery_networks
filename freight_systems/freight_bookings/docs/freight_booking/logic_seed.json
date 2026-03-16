@@ -69,7 +69,11 @@
       "currency": "currency_code",
       "total_amount": "total_amount",
       "booking_date": "schedule_marker",
-      "booking_status": "status_flag"
+      "booking_status": "status_flag",
+      "related_freight_leg_record": "relation_collection",
+      "related_freight_status_event": "relation_collection",
+      "related_transport_booking": "relation_collection",
+      "related_customs_declaration_record": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -109,7 +113,47 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "freight_leg_record",
+        "freight_status_event",
+        "transport_booking",
+        "customs_declaration_record"
+      ],
+      "borrowed_fields": [
+        "transport or shipment context from operations logistics docs"
+      ],
+      "inferred_roles": [
+        "operations coordinator"
+      ]
+    },
+    "actors": [
+      "operations coordinator"
+    ],
+    "action_actors": {
+      "create": [
+        "operations coordinator"
+      ],
+      "submit": [
+        "operations coordinator"
+      ],
+      "confirm": [
+        "operations coordinator"
+      ],
+      "dispatch": [
+        "operations coordinator"
+      ],
+      "cancel": [
+        "operations coordinator"
+      ],
+      "archive": [
+        "operations coordinator"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "freight_leg_record",
     "freight_status_event",

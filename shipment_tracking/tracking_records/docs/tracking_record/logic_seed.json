@@ -66,7 +66,11 @@
       "currency": "currency_code",
       "total_amount": "total_amount",
       "current_status": "status_flag",
-      "last_event_time": "schedule_marker"
+      "last_event_time": "schedule_marker",
+      "related_tracking_checkpoint": "relation_collection",
+      "related_delivery_exception_case": "relation_collection",
+      "related_shipment_record": "relation_collection",
+      "related_courier_tracking_event": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -104,7 +108,41 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "tracking_checkpoint",
+        "delivery_exception_case",
+        "shipment_record",
+        "courier_tracking_event"
+      ],
+      "borrowed_fields": [
+        "shipment",
+        "carrier context from linked docs"
+      ],
+      "inferred_roles": [
+        "operations coordinator",
+        "case owner"
+      ]
+    },
+    "actors": [
+      "operations coordinator",
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "operations coordinator"
+      ],
+      "close": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "tracking_checkpoint",
     "delivery_exception_case",

@@ -8,7 +8,7 @@ ACTION_ID = "verify"
 ACTION_RULE = {'allowed_in_states': ['draft', 'verified', 'active'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['courier_shipment_request', 'courier_tracking_event', 'shipment_record'], 'borrowed_fields': ['carrier/service-level context from logistics setup or marketplace shipping programs'], 'inferred_roles': ['operations coordinator', 'case owner']}, 'actors': ['operations coordinator', 'case owner'], 'action_actors': {'create': ['operations coordinator'], 'verify': ['operations coordinator'], 'activate': ['case owner'], 'archive': ['case owner']}}
 
 def handle_verify(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

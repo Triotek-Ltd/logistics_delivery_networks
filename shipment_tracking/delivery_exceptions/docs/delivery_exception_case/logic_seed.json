@@ -62,7 +62,11 @@
       "workflow_state"
     ],
     "field_purposes": {
-      "workflow_state": "lifecycle_state"
+      "workflow_state": "lifecycle_state",
+      "related_tracking_record": "relation_collection",
+      "related_tracking_checkpoint": "relation_collection",
+      "related_shipment_record": "relation_collection",
+      "related_marketplace_return_case": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -101,7 +105,43 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "tracking_record",
+        "tracking_checkpoint",
+        "shipment_record",
+        "marketplace_return_case"
+      ],
+      "borrowed_fields": [
+        "shipment/tracking status from linked docs"
+      ],
+      "inferred_roles": [
+        "operations coordinator",
+        "case owner"
+      ]
+    },
+    "actors": [
+      "operations coordinator",
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "operations coordinator"
+      ],
+      "assign": [
+        "operations coordinator"
+      ],
+      "close": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "tracking_record",
     "tracking_checkpoint",

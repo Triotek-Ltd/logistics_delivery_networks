@@ -55,7 +55,10 @@
     ],
     "field_purposes": {
       "workflow_state": "lifecycle_state",
-      "active_status": "status_flag"
+      "active_status": "status_flag",
+      "related_courier_shipment_request": "relation_collection",
+      "related_courier_tracking_event": "relation_collection",
+      "related_shipment_record": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -89,7 +92,42 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "courier_shipment_request",
+        "courier_tracking_event",
+        "shipment_record"
+      ],
+      "borrowed_fields": [
+        "carrier/service-level context from logistics setup or marketplace shipping programs"
+      ],
+      "inferred_roles": [
+        "operations coordinator",
+        "case owner"
+      ]
+    },
+    "actors": [
+      "operations coordinator",
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "operations coordinator"
+      ],
+      "verify": [
+        "operations coordinator"
+      ],
+      "activate": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "courier_shipment_request",
     "courier_tracking_event",

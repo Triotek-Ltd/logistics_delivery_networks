@@ -52,7 +52,9 @@
     "field_purposes": {
       "workflow_state": "lifecycle_state",
       "posting_date": "posting_date",
-      "snapshot_date": "schedule_marker"
+      "snapshot_date": "schedule_marker",
+      "related_external_fulfillment_order": "relation_collection",
+      "related_inventory_balance": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -82,7 +84,40 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "warehouse_partner_profile",
+        "external_fulfillment_order",
+        "inventory_balance"
+      ],
+      "borrowed_fields": [
+        "partner identity from warehouse_partner_profile",
+        "item refs from internal inventory where linked"
+      ],
+      "inferred_roles": [
+        "account owner",
+        "operations coordinator"
+      ]
+    },
+    "actors": [
+      "account owner",
+      "operations coordinator"
+    ],
+    "action_actors": {
+      "record": [
+        "account owner"
+      ],
+      "review": [
+        "operations coordinator"
+      ],
+      "archive": [
+        "account owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "warehouse_partner_profile",
     "external_fulfillment_order",

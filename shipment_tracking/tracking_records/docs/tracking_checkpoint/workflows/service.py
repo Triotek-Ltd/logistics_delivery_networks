@@ -11,7 +11,7 @@ TERMINAL_STATES = ['archived']
 ACTION_RULES = {'record': {'allowed_in_states': ['received', 'normalized'], 'transitions_to': None}, 'normalize': {'allowed_in_states': ['received', 'normalized'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['received', 'normalized'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['tracking_record', 'courier_tracking_event', 'freight_status_event'], 'borrowed_fields': ['shipment/tracking context from tracking_record'], 'inferred_roles': ['operations coordinator']}, 'actors': ['operations coordinator'], 'action_actors': {'record': ['operations coordinator'], 'archive': ['operations coordinator']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

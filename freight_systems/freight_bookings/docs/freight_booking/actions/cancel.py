@@ -8,7 +8,7 @@ ACTION_ID = "cancel"
 ACTION_RULE = {'allowed_in_states': ['draft', 'submitted', 'confirmed', 'in_transit', 'completed', 'cancelled'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['freight_leg_record', 'freight_status_event', 'transport_booking', 'customs_declaration_record'], 'borrowed_fields': ['transport or shipment context from operations logistics docs'], 'inferred_roles': ['operations coordinator']}, 'actors': ['operations coordinator'], 'action_actors': {'create': ['operations coordinator'], 'submit': ['operations coordinator'], 'confirm': ['operations coordinator'], 'dispatch': ['operations coordinator'], 'cancel': ['operations coordinator'], 'archive': ['operations coordinator']}}
 
 def handle_cancel(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

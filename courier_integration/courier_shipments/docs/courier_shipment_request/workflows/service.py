@@ -11,7 +11,7 @@ TERMINAL_STATES = ['archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'submitted', 'booked', 'dispatched', 'completed', 'failed'], 'transitions_to': None}, 'submit': {'allowed_in_states': ['draft', 'submitted', 'booked', 'dispatched', 'completed', 'failed'], 'transitions_to': 'submitted'}, 'book': {'allowed_in_states': ['draft', 'submitted', 'booked', 'dispatched', 'completed', 'failed'], 'transitions_to': None}, 'dispatch': {'allowed_in_states': ['draft', 'submitted', 'booked', 'dispatched', 'completed', 'failed'], 'transitions_to': None}, 'fail': {'allowed_in_states': ['draft', 'submitted', 'booked', 'dispatched', 'completed', 'failed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['draft', 'submitted', 'booked', 'dispatched', 'completed', 'failed'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'submitted', 'booked', 'dispatched', 'completed', 'failed'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['courier_account', 'courier_tracking_event', 'shipment_record', 'delivery_confirmation'], 'borrowed_fields': ['shipment/recipient details from shipment_record', 'carrier context from courier_account'], 'inferred_roles': ['operations coordinator']}, 'actors': ['operations coordinator'], 'action_actors': {'create': ['operations coordinator'], 'submit': ['operations coordinator'], 'dispatch': ['operations coordinator'], 'close': ['operations coordinator'], 'archive': ['operations coordinator']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

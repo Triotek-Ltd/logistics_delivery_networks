@@ -59,7 +59,10 @@
         "credential_exchange_mode",
         "service_capability"
       ],
-      "relations": [],
+      "relations": [
+        "related_external_fulfillment_order",
+        "related_partner_inventory_snapshot"
+      ],
       "amounts": [],
       "dates": [],
       "parties": [],
@@ -322,6 +325,54 @@
           "filterable": true,
           "sortable": true
         }
+      },
+      {
+        "field_id": "related_external_fulfillment_order",
+        "label": "Related External Fulfillment Order",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "external_fulfillment_order",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
+      },
+      {
+        "field_id": "related_partner_inventory_snapshot",
+        "label": "Related Partner Inventory Snapshot",
+        "type": "Table MultiSelect",
+        "required": false,
+        "read_only": false,
+        "default": null,
+        "unique": false,
+        "options": null,
+        "purpose": "relation_collection",
+        "linked_doc": "partner_inventory_snapshot",
+        "depends_on": null,
+        "mandatory_depends_on": null,
+        "read_only_depends_on": null,
+        "fetch_from": null,
+        "allow_on_submit": false,
+        "indexed": false,
+        "ui": {
+          "visible": false,
+          "list_visible": false,
+          "filterable": false,
+          "sortable": false
+        }
       }
     ],
     "title_field": "title",
@@ -408,17 +459,38 @@
       {
         "role_id": "System Manager",
         "actions": [
-          "create",
-          "update",
           "view",
           "list",
-          "record",
-          "review",
-          "assign",
-          "track",
-          "monitor",
-          "confirm",
+          "create",
+          "verify",
+          "activate",
+          "disable",
           "archive"
+        ]
+      },
+      {
+        "role_id": "procurement officer",
+        "actions": [
+          "view",
+          "list",
+          "create"
+        ]
+      },
+      {
+        "role_id": "account owner",
+        "actions": [
+          "view",
+          "list",
+          "activate",
+          "archive"
+        ]
+      },
+      {
+        "role_id": "operations coordinator",
+        "actions": [
+          "view",
+          "list",
+          "verify"
         ]
       }
     ],
@@ -491,7 +563,20 @@
         "show_in_related_panel": true
       }
     ],
-    "lookup_rules": [],
+    "lookup_rules": [
+      {
+        "field_id": "related_external_fulfillment_order",
+        "doc_id": "external_fulfillment_order",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      },
+      {
+        "field_id": "related_partner_inventory_snapshot",
+        "doc_id": "partner_inventory_snapshot",
+        "lookup_mode": "multiple",
+        "purpose": "relation_collection"
+      }
+    ],
     "fetch_rules": [],
     "reference_map": {
       "primary_reference_field": "reference_no",
@@ -499,7 +584,10 @@
     },
     "relation_rules": {
       "parent_doc": null,
-      "child_docs": [],
+      "child_docs": [
+        "external_fulfillment_order",
+        "partner_inventory_snapshot"
+      ],
       "show_related_panel": true
     },
     "borrowed_fields": [
@@ -520,7 +608,43 @@
     "runtime_hints": {
       "doc_key": "warehouse_partner_profile",
       "supports_related_lookup": true,
-      "supports_fetch_rules": true
+      "supports_fetch_rules": true,
+      "workflow_hints": {
+        "relation_context": {
+          "related_docs": [
+            "external_fulfillment_order",
+            "partner_inventory_snapshot"
+          ],
+          "borrowed_fields": [
+            "partner/site context from ecosystem supplier/vendor docs where linked"
+          ],
+          "inferred_roles": [
+            "procurement officer",
+            "account owner",
+            "operations coordinator"
+          ]
+        },
+        "actors": [
+          "procurement officer",
+          "account owner",
+          "operations coordinator"
+        ],
+        "action_actors": {
+          "create": [
+            "procurement officer"
+          ],
+          "verify": [
+            "operations coordinator"
+          ],
+          "activate": [
+            "account owner"
+          ],
+          "archive": [
+            "account owner"
+          ]
+        }
+      },
+      "action_side_effects_file": "side_effects.json"
     }
   },
   "classification": {
@@ -596,6 +720,9 @@
       "reports": "reports/service.py",
       "integrations": "integrations/service.py"
     },
+    "runtime_contract": {
+      "side_effects_file": "side_effects.json"
+    },
     "action_handlers": {
       "base_dir": "actions",
       "registry": "actions/registry.py",
@@ -613,6 +740,36 @@
       "doc_kind": "configuration"
     }
   },
+  "testing": {
+    "seeded": true,
+    "api_base_path": "/apis/logistics_delivery_networks/warehouse_logistics/partner_profiles/warehouse_partner_profile/",
+    "status_field": "workflow_state",
+    "initial_state": "draft",
+    "required_fields": [
+      "title",
+      "workflow_state"
+    ],
+    "transition_scenarios": [
+      {
+        "action_id": "activate",
+        "source_state": "draft",
+        "target_state": "active",
+        "disallowed_state": "archived"
+      },
+      {
+        "action_id": "archive",
+        "source_state": "draft",
+        "target_state": "archived",
+        "disallowed_state": "archived"
+      }
+    ],
+    "related_docs": [
+      "external_fulfillment_order",
+      "partner_inventory_snapshot"
+    ],
+    "downstream_effects": [],
+    "action_side_effects_file": "side_effects.json"
+  },
   "runtime": {
     "source_of_truth": "doc_folder",
     "generated_from": [
@@ -620,7 +777,8 @@
       "schema.json",
       "actions.json",
       "settings.json",
-      "logic_seed.json"
+      "logic_seed.json",
+      "side_effects.json"
     ],
     "generator": "plug.apps.doc.file_handler"
   }

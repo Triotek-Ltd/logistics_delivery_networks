@@ -8,7 +8,7 @@ ACTION_ID = "dispatch"
 ACTION_RULE = {'allowed_in_states': ['draft', 'submitted', 'booked', 'dispatched', 'completed', 'failed'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['courier_account', 'courier_tracking_event', 'shipment_record', 'delivery_confirmation'], 'borrowed_fields': ['shipment/recipient details from shipment_record', 'carrier context from courier_account'], 'inferred_roles': ['operations coordinator']}, 'actors': ['operations coordinator'], 'action_actors': {'create': ['operations coordinator'], 'submit': ['operations coordinator'], 'dispatch': ['operations coordinator'], 'close': ['operations coordinator'], 'archive': ['operations coordinator']}}
 
 def handle_dispatch(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

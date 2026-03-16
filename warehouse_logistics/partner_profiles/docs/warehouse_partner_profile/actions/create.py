@@ -8,7 +8,7 @@ ACTION_ID = "create"
 ACTION_RULE = {'allowed_in_states': ['draft', 'verified', 'active'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['external_fulfillment_order', 'partner_inventory_snapshot'], 'borrowed_fields': ['partner/site context from ecosystem supplier/vendor docs where linked'], 'inferred_roles': ['procurement officer', 'account owner', 'operations coordinator']}, 'actors': ['procurement officer', 'account owner', 'operations coordinator'], 'action_actors': {'create': ['procurement officer'], 'verify': ['operations coordinator'], 'activate': ['account owner'], 'archive': ['account owner']}}
 
 def handle_create(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

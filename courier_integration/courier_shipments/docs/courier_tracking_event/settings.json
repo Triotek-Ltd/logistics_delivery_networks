@@ -28,7 +28,26 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_courier_shipment_request",
+      "doc_id": "courier_shipment_request",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_tracking_record",
+      "doc_id": "tracking_record",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_shipment_record",
+      "doc_id": "shipment_record",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -36,7 +55,11 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "courier_shipment_request",
+      "tracking_record",
+      "shipment_record"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -57,6 +80,33 @@
   "runtime_hints": {
     "doc_key": "courier_tracking_event",
     "supports_related_lookup": true,
-    "supports_fetch_rules": true
+    "supports_fetch_rules": true,
+    "workflow_hints": {
+      "relation_context": {
+        "related_docs": [
+          "courier_shipment_request",
+          "tracking_record",
+          "shipment_record"
+        ],
+        "borrowed_fields": [
+          "shipment/account context from linked docs"
+        ],
+        "inferred_roles": [
+          "operations coordinator"
+        ]
+      },
+      "actors": [
+        "operations coordinator"
+      ],
+      "action_actors": {
+        "record": [
+          "operations coordinator"
+        ],
+        "archive": [
+          "operations coordinator"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

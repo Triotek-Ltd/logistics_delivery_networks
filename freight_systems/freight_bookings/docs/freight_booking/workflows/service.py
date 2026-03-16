@@ -11,7 +11,7 @@ TERMINAL_STATES = ['archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['draft', 'submitted', 'confirmed', 'in_transit', 'completed', 'cancelled'], 'transitions_to': None}, 'submit': {'allowed_in_states': ['draft', 'submitted', 'confirmed', 'in_transit', 'completed', 'cancelled'], 'transitions_to': 'submitted'}, 'confirm': {'allowed_in_states': ['draft', 'submitted', 'confirmed', 'in_transit', 'completed', 'cancelled'], 'transitions_to': 'confirmed'}, 'dispatch': {'allowed_in_states': ['draft', 'submitted', 'confirmed', 'in_transit', 'completed', 'cancelled'], 'transitions_to': None}, 'cancel': {'allowed_in_states': ['draft', 'submitted', 'confirmed', 'in_transit', 'completed', 'cancelled'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['draft', 'submitted', 'confirmed', 'in_transit', 'completed', 'cancelled'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['freight_leg_record', 'freight_status_event', 'transport_booking', 'customs_declaration_record'], 'borrowed_fields': ['transport or shipment context from operations logistics docs'], 'inferred_roles': ['operations coordinator']}, 'actors': ['operations coordinator'], 'action_actors': {'create': ['operations coordinator'], 'submit': ['operations coordinator'], 'confirm': ['operations coordinator'], 'dispatch': ['operations coordinator'], 'cancel': ['operations coordinator'], 'archive': ['operations coordinator']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:
